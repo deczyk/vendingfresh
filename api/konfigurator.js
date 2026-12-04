@@ -42,7 +42,7 @@ export function buildLeadsRequestBody(payload, aiSummary = null) {
   const notes = [
     ...(payload.jezyk ? [`Język strony: ${payload.jezyk} (zapytanie z zagranicznej wersji strony)`] : []),
     `Model współpracy: ${model}`,
-    ...(payload.linia ? [`Linia automatów: ${{ smart: 'Smart (Westvend)', premium: 'Premium (Sielaff)', doradzcie: 'do doradzenia' }[payload.linia] || payload.linia}`] : []),
+    ...(payload.linia ? [`Linia automatów: ${{ smart: 'Smart (Westvend)', premium: 'Premium (Sielaff)', ole: 'OLE (OLE Vending)', doradzcie: 'do doradzenia' }[payload.linia] || payload.linia}`] : []),
     `Produkty: ${produkty || '—'}`,
     ...(payload.modelAutomatu ? [`Model automatu: ${payload.modelAutomatu}`] : []),
     ...(payload.kolorObudowy ? [`Kolor obudowy: ${payload.kolorObudowy}`] : []),

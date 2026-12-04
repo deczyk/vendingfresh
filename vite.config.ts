@@ -27,6 +27,7 @@ export default defineConfig({
         jakDzialamy: resolve(__dirname, 'jak-dzialamy.html'),
         oferta: resolve(__dirname, 'oferta.html'),
         automatySmart: resolve(__dirname, 'automaty-smart.html'),
+        automatyOle: resolve(__dirname, 'automaty-ole.html'),
         rozwiazaniaKwiaty: resolve(__dirname, 'rozwiazania/kwiaty.html'),
         rozwiazaniaCiastka: resolve(__dirname, 'rozwiazania/ciastka.html'),
         rozwiazaniaWszystko: resolve(__dirname, 'rozwiazania/automat-na-wszystko.html'),

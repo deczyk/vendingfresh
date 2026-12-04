@@ -5,6 +5,10 @@
       "destination": "/automaty-smart.html"
     },
     {
+      "source": "/automaty-ole",
+      "destination": "/automaty-ole.html"
+    },
+    {
       "source": "/konfigurator",
       "destination": "/konfigurator.html"
     },

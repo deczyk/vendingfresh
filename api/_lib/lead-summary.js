@@ -12,7 +12,7 @@ PRIORYTET: gorący / ciepły / zimny — z jednym słowem uzasadnienia.`;
 const FIELDS = [
   ['jezyk', 'Język strony (zapytanie z zagranicy, jeśli podany)'],
   ['model', 'Model współpracy'],
-  ['linia', 'Linia automatów (smart = Westvend: WV Hybrid z windą do żywności, WV 8 bez windy do napojów/przekąsek; premium = Sielaff)'],
+  ['linia', 'Linia automatów (smart = Westvend: WV Hybrid z windą do żywności, WV 8 bez windy do napojów/przekąsek; premium = Sielaff; ole = OLE Vending: automaty specjalne — szafki OLE BIO, mroźnicze, gorące dania, pizza, frytki, kawa, shake\'i)'],
   ['produkty', 'Produkty'],
   ['produktInne', 'Inne produkty (opis klienta)'],
   ['modelAutomatu', 'Wybrany model automatu'],
@@ -50,13 +50,15 @@ export function fallbackLeadSummary(p = {}) {
     const fragile = (p.produkty ?? []).some((x) => ['jajka', 'kwiaty', 'ciastka', 'przetwory', 'miod'].includes(x));
     if (p.linia === 'smart') {
       proposal.push(fragile || cooled ? 'Westvend WV Hybrid (winda)' : 'Westvend WV 8 lub WV Hybrid');
+    } else if (p.linia === 'ole') {
+      proposal.push((p.produkty ?? []).includes('dania') ? 'OLE STREET FOOD (gorące dania)' : fragile || cooled ? 'OLE BIO (szafki) lub OLE 50 LIFT' : 'OLE 27 / 40 / 50');
     } else {
       proposal.push(cooled ? 'automat z chłodzeniem (SN48 2T LM lub SiLine Combi)' : 'SiLine Snack & Combi');
     }
-    if ((p.produkty ?? []).includes('jajka')) proposal.push('winda do jajek');
+    if ((p.produkty ?? []).includes('jajka') && p.linia !== 'ole') proposal.push('winda do jajek');
     if ((p.produkty ?? []).includes('kwiaty')) proposal.push('wysokie komory na bukiety, chłodzenie');
     if ((p.produkty ?? []).includes('ciastka')) proposal.push('strefa chłodzona na wyroby z kremem');
-    if (['zewnatrz', 'publiczne'].includes(p.lokalizacja)) proposal.push('wersja outdoor');
+    if (['zewnatrz', 'publiczne'].includes(p.lokalizacja)) proposal.push(p.linia === 'smart' || p.linia === 'ole' ? 'uwaga: ta linia jest do wnętrz i pod zadaszenie — na zewnątrz Premium outdoor' : 'wersja outdoor');
     if (p.temperatura === 'mieszane') proposal.push('kilka stref temperatur');
   }
   const gaps = [];

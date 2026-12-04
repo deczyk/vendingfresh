@@ -111,6 +111,21 @@ describe('suggestDirection for the chosen line', () => {
   });
 });
 
+describe('suggestDirection for the OLE line', () => {
+  it('suggests OLE machines by product and warns about outdoor use', () => {
+    const state = createInitialState();
+    state.linia = 'ole';
+    state.produkty = ['jajka', 'warzywa'];
+    expect(suggestDirection(state)).toBe('Proponowany kierunek: OLE BIO (szafki).');
+    state.produkty = ['dania'];
+    state.lokalizacja = 'zewnatrz';
+    expect(suggestDirection(state)).toMatch(/^Proponowany kierunek: OLE STREET FOOD, uwaga: linia OLE/);
+    state.modelAutomatu = 'ole_frost';
+    state.lokalizacja = 'budynek';
+    expect(suggestDirection(state)).toBe('Proponowany kierunek: OLE FROST.');
+  });
+});
+
 describe('step navigation', () => {
   it('walks every step in order', () => {
     expect(nextStep(1)).toBe(2);

@@ -102,6 +102,17 @@ const MACHINE_NAMES: Record<string, string> = {
   seria_fk: 'Sielaff seria FK',
   outdoor: 'Sielaff w wersji outdoor',
   siline_public: 'Sielaff SiLine Public',
+  ole_bio: 'OLE BIO (szafki)',
+  ole_50_lift: 'OLE 50 LIFT',
+  ole_140_lift: 'OLE 140 LIFT',
+  ole_frost: 'OLE FROST',
+  ole_spiralny: 'OLE 27 / 40 / 50',
+  ole_street_food: 'OLE STREET FOOD',
+  ole_pizza: 'OLE PIZZA',
+  ole_fry_box: 'OLE FRY-BOX',
+  ole_ramen: 'OLE RAMEN',
+  ole_kawa: 'OLE — automat do kawy',
+  ole_protein: 'OLE PROTEIN',
 };
 
 export function suggestDirection(state: ConfiguratorState): string {
@@ -110,18 +121,21 @@ export function suggestDirection(state: ConfiguratorState): string {
     state.produkty.some((p) => ['sery', 'nabial', 'mieso', 'wedliny', 'dania'].includes(p));
   const naZewnatrz = state.lokalizacja === 'zewnatrz' || state.lokalizacja === 'publiczne';
   const smart = state.linia === 'smart';
+  const ole = state.linia === 'ole';
 
   const onlyDrinks = state.produkty.length > 0 && state.produkty.every((p) => p === 'napoje');
   const base =
     MACHINE_NAMES[state.modelAutomatu] ??
     (smart
       ? onlyDrinks ? 'Westvend WV 8' : 'Westvend WV Hybrid'
+      : ole
+      ? state.produkty.includes('dania') ? 'OLE STREET FOOD' : onlyDrinks ? 'OLE 27 / 40 / 50' : 'OLE BIO (szafki)'
       : wymagaChlodzenia ? 'SiLine Combi/GF z chłodzeniem' : 'SiLine Snack & Combi');
   const modifiers: string[] = [];
 
   // The WV Hybrid always has a lift; Sielaff machines get it as an option.
-  if (state.produkty.includes('jajka') && !base.includes('Westvend')) modifiers.push('z windą');
-  if (naZewnatrz) modifiers.push(smart ? 'uwaga: linia Smart jest do wnętrz i pod zadaszenie — na zewnątrz polecamy Premium outdoor' : 'wersja outdoor');
+  if (state.produkty.includes('jajka') && !base.includes('Westvend') && !ole) modifiers.push('z windą');
+  if (naZewnatrz) modifiers.push(smart || ole ? `uwaga: linia ${smart ? 'Smart' : 'OLE'} jest do wnętrz i pod zadaszenie — na zewnątrz polecamy Premium outdoor` : 'wersja outdoor');
   if (state.platnosci.includes('karta_blik')) modifiers.push('płatności bezgotówkowe');
 
   const kierunek = [base, ...modifiers].join(', ');
@@ -160,7 +174,7 @@ function initConfigurator(): void {
     state.model = form!.querySelector<HTMLInputElement>('input[name="model"]:checked')?.value ?? '';
     state.linia = form!.querySelector<HTMLInputElement>('input[name="linia"]:checked')?.value ?? '';
     form!.dataset.linia = state.linia;
-    state.modelAutomatu = state.linia === 'smart' || state.linia === 'premium'
+    state.modelAutomatu = ['smart', 'premium', 'ole'].includes(state.linia)
       ? (form!.querySelector<HTMLInputElement>('input[name="model-automatu"]:checked')?.value ?? '')
       : '';
     // Radio groups inside the visible line block, e.g. "Wersja temperaturowa: LM".
