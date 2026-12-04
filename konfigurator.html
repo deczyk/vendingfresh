@@ -217,20 +217,43 @@
           </div>
           <div class="linia-opts" data-linia-opts="ole">
             <h3>Linia OLE — który model?</h3>
+            <p class="config-hint" data-ole-note>Ceny netto, bez transportu i montażu.</p>
+            <p class="config-ole-group">Z gospodarstwa i świeże</p>
             <div class="config-options config-options--wide">
-              <label><input type="radio" name="model-automatu" value="ole_bio"> OLE BIO — 28 szafek, jajka, warzywa, owoce, kwiaty</label>
-              <label><input type="radio" name="model-automatu" value="ole_50_lift"> OLE 50 LIFT — z windą, delikatne produkty</label>
-              <label><input type="radio" name="model-automatu" value="ole_140_lift"> OLE 140 LIFT — duży z windą i ekranem 21,5"</label>
-              <label><input type="radio" name="model-automatu" value="ole_frost"> OLE FROST — mrożonki i lody (do −20 °C)</label>
-              <label><input type="radio" name="model-automatu" value="ole_spiralny"> OLE 27 / 40 / 50 — spiralny, przekąski i napoje</label>
-              <label><input type="radio" name="model-automatu" value="ole_street_food"> OLE STREET FOOD — gorące dania</label>
-              <label><input type="radio" name="model-automatu" value="ole_pizza"> OLE PIZZA — pizza pieczona w automacie</label>
-              <label><input type="radio" name="model-automatu" value="ole_fry_box"> OLE FRY-BOX — frytki i przekąski smażone</label>
-              <label><input type="radio" name="model-automatu" value="ole_ramen"> OLE RAMEN — zupy z gorącą wodą</label>
-              <label><input type="radio" name="model-automatu" value="ole_kawa"> OLE CAFETÍN 2.0 / 400 / IN ONE — kawa</label>
-              <label><input type="radio" name="model-automatu" value="ole_protein"> OLE PROTEIN — shake'i proteinowe</label>
+              <label><input type="radio" name="model-automatu" value="ole_bio"> OLE BIO — 28 szafek: jajka, warzywa, owoce, kwiaty <span class="ole-price" data-ole-price="ole_bio"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_50_lift"> OLE 50 LIFT — z windą, delikatne produkty <span class="ole-price" data-ole-price="ole_50_lift"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_140_lift"> OLE 140 LIFT — duży z windą i ekranem 21,5&quot; <span class="ole-price" data-ole-price="ole_140_lift"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_frost"> OLE FROST — mrożonki i lody (do −20 °C) <span class="ole-price" data-ole-price="ole_frost"></span></label>
+            </div>
+            <p class="config-ole-group">Przekąski i napoje</p>
+            <div class="config-options config-options--wide">
+              <label><input type="radio" name="model-automatu" value="ole_27"> OLE 27 — spiralny, 30 wyborów <span class="ole-price" data-ole-price="ole_27"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_40"> OLE 40 — spiralny, 40 wyborów <span class="ole-price" data-ole-price="ole_40"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_50"> OLE 50 — spiralny, 50 wyborów <span class="ole-price" data-ole-price="ole_50"></span></label>
+            </div>
+            <p class="config-ole-group">Gorące dania</p>
+            <div class="config-options config-options--wide">
+              <label><input type="radio" name="model-automatu" value="ole_street_food"> OLE STREET FOOD — gorące dania <span class="ole-price" data-ole-price="ole_street_food"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_pizza"> OLE PIZZA — pizza pieczona w automacie <span class="ole-price" data-ole-price="ole_pizza"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_fry_box"> OLE FRY-BOX — frytki i przekąski smażone <span class="ole-price" data-ole-price="ole_fry_box"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_ramen"> OLE RAMEN — zupy z gorącą wodą <span class="ole-price" data-ole-price="ole_ramen"></span></label>
+            </div>
+            <p class="config-ole-group">Kawa i napoje</p>
+            <div class="config-options config-options--wide">
+              <label><input type="radio" name="model-automatu" value="ole_cafetin"> OLE CAFETÍN 2.0 — kawa z ziaren, na blat <span class="ole-price" data-ole-price="ole_cafetin"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_400"> OLE 400 — wolnostojący automat do kawy <span class="ole-price" data-ole-price="ole_400"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_in_one"> OLE IN ONE — kawa + przekąski <span class="ole-price" data-ole-price="ole_in_one"></span></label>
+              <label><input type="radio" name="model-automatu" value="ole_protein"> OLE PROTEIN — shake'i proteinowe <span class="ole-price" data-ole-price="ole_protein"></span></label>
+            </div>
+            <div class="config-options config-options--wide">
               <label><input type="radio" name="model-automatu" value="doradzcie"> Doradźcie</label>
             </div>
+            <h3>Systemy płatności</h3>
+            <div class="config-options config-options--wide">
+              <label><input type="checkbox" name="ole-opcje" value="monety"> Wrzutnik monet z wydawaniem reszty <span class="ole-price" data-ole-opt-price="monety"></span></label>
+              <label><input type="checkbox" name="ole-opcje" value="banknoty"> Czytnik banknotów <span class="ole-price" data-ole-opt-price="banknoty"></span></label>
+            </div>
+            <p class="config-ole-total" id="ole-total" hidden></p>
             <p class="config-hint">Linia OLE jest do budynków i pod zadaszenie. Automat bez dachu? Wybierz linię Premium w wersji outdoor.</p>
           </div>
           <h3>Automat na wymiar</h3>
@@ -319,6 +342,7 @@
   <!-- include:cookie-banner.html -->
   <script type="module" src="/src/main.ts"></script>
   <script type="module" src="/src/konfigurator.ts"></script>
+  <script type="module" src="/src/ole-pricing.ts"></script>
   <script type="module" src="/src/calculator.ts"></script>
   <script type="module" src="/src/cookies.ts"></script>
 </body>

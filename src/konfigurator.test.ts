@@ -1,3 +1,4 @@
+import { oleTotal, oleTotalText } from './ole-pricing';
 import { describe, expect, it } from 'vitest';
 import { createInitialState, nextStep, prevStep, suggestDirection, validateStep } from './konfigurator';
 
@@ -123,6 +124,18 @@ describe('suggestDirection for the OLE line', () => {
     state.modelAutomatu = 'ole_frost';
     state.lokalizacja = 'budynek';
     expect(suggestDirection(state)).toBe('Proponowany kierunek: OLE FROST.');
+  });
+});
+
+describe('OLE prices', () => {
+  const table = {
+    modele: [{ id: 'ole_bio', nazwa: 'OLE BIO', netto: 22400 }],
+    opcje: [{ id: 'monety', label: 'Wrzutnik monet', netto: 1420 }, { id: 'banknoty', label: 'Czytnik banknotów', netto: 1450 }],
+  };
+  it('sums model and options, ignores unknown model', () => {
+    expect(oleTotal(table, 'ole_bio', ['monety', 'banknoty'])).toBe(25270);
+    expect(oleTotal(table, 'doradzcie', [])).toBeNull();
+    expect(oleTotalText(table, 'ole_bio', [])).toMatch(/^Razem: 22\s400 zł netto/);
   });
 });
 

@@ -19,6 +19,7 @@ export interface ConfiguratorState {
   lokalizacja: string;
   miejscowoscTyp: string;
   platnosci: string[];
+  oleOpcje: string[];
   imie: string;
   telefon: string;
   email: string;
@@ -47,6 +48,7 @@ export function createInitialState(): ConfiguratorState {
     lokalizacja: '',
     miejscowoscTyp: '',
     platnosci: [],
+    oleOpcje: [],
     imie: '',
     telefon: '',
     email: '',
@@ -106,12 +108,16 @@ const MACHINE_NAMES: Record<string, string> = {
   ole_50_lift: 'OLE 50 LIFT',
   ole_140_lift: 'OLE 140 LIFT',
   ole_frost: 'OLE FROST',
-  ole_spiralny: 'OLE 27 / 40 / 50',
+  ole_27: 'OLE 27',
+  ole_40: 'OLE 40',
+  ole_50: 'OLE 50',
   ole_street_food: 'OLE STREET FOOD',
   ole_pizza: 'OLE PIZZA',
   ole_fry_box: 'OLE FRY-BOX',
   ole_ramen: 'OLE RAMEN',
-  ole_kawa: 'OLE — automat do kawy',
+  ole_cafetin: 'OLE CAFETÍN 2.0',
+  ole_400: 'OLE 400',
+  ole_in_one: 'OLE IN ONE',
   ole_protein: 'OLE PROTEIN',
 };
 
@@ -203,6 +209,9 @@ function initConfigurator(): void {
     state.platnosci = Array.from(
       form!.querySelectorAll<HTMLInputElement>('input[name="platnosci"]:checked'),
     ).map((el) => el.value);
+    state.oleOpcje = state.linia === 'ole'
+      ? Array.from(form!.querySelectorAll<HTMLInputElement>('input[name="ole-opcje"]:checked')).map((el) => el.value)
+      : [];
     state.imie = (document.getElementById('imie') as HTMLInputElement | null)?.value ?? '';
     state.telefon = (document.getElementById('telefon') as HTMLInputElement | null)?.value ?? '';
     state.email = (document.getElementById('email') as HTMLInputElement | null)?.value ?? '';

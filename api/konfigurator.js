@@ -45,6 +45,7 @@ export function buildLeadsRequestBody(payload, aiSummary = null) {
     ...(payload.linia ? [`Linia automatów: ${{ smart: 'Smart (Westvend)', premium: 'Premium (Sielaff)', ole: 'OLE (OLE Vending)', doradzcie: 'do doradzenia' }[payload.linia] || payload.linia}`] : []),
     `Produkty: ${produkty || '—'}`,
     ...(payload.modelAutomatu ? [`Model automatu: ${payload.modelAutomatu}`] : []),
+    ...(Array.isArray(payload.oleOpcje) && payload.oleOpcje.length ? [`Opcje OLE: ${payload.oleOpcje.join(', ')}`] : []),
     ...(payload.kolorObudowy ? [`Kolor obudowy: ${payload.kolorObudowy}`] : []),
     ...(Array.isArray(payload.opcjeLinii) && payload.opcjeLinii.length ? [`Opcje linii: ${payload.opcjeLinii.join('; ')}`] : []),
     ...(payload.liczbaAutomatow && payload.liczbaAutomatow !== '1' ? [`Liczba automatów: ${payload.liczbaAutomatow}`] : []),
@@ -71,6 +72,10 @@ export function buildLeadsRequestBody(payload, aiSummary = null) {
     miejscowosc: payload.miejscowoscKontakt || '',
     website: payload.website || '',
     notes: notesWithSummary,
+    // Automat OLE: panel liczy cenę z cennika serwera i otwiera konfigurator oferty z tym wyborem.
+    ...(payload.linia === 'ole' && /^ole_[a-z0-9_]+$/.test(String(payload.modelAutomatu || ''))
+      ? { offer_config: { products: ['ole'], ole: { model: payload.modelAutomatu, opcje: Array.isArray(payload.oleOpcje) ? payload.oleOpcje : [] } } }
+      : {}),
   };
 }
 

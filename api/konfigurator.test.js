@@ -118,4 +118,10 @@ describe('buildLeadsRequestBody', () => {
     expect(body.notes).toContain('Model współpracy: zakup na własność');
     expect(body.zainteresowanie).toBe('Konfigurator VendingFresh — zakup na własność');
   });
+  it('passes the chosen OLE machine to the panel as offer_config', () => {
+    const body = buildLeadsRequestBody({ model: 'zakup', linia: 'ole', modelAutomatu: 'ole_bio', oleOpcje: ['banknoty'], telefon: '1', rodo: true, website: '' });
+    expect(body.offer_config).toEqual({ products: ['ole'], ole: { model: 'ole_bio', opcje: ['banknoty'] } });
+    expect(body.notes).toContain('Opcje OLE: banknoty');
+    expect(buildLeadsRequestBody({ model: 'zakup', linia: 'ole', modelAutomatu: 'doradzcie', telefon: '1' }).offer_config).toBeUndefined();
+  });
 });
