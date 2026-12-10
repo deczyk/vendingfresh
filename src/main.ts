@@ -1,4 +1,5 @@
 import { classifyLink, track } from './analytics';
+import { initSearch } from './search';
 
 function initNav(): void {
   const toggle = document.getElementById('nav-toggle');
@@ -397,6 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCallBar();
   initWrapMock();
   initNav();
+  initSearch();
   initFooterYear();
   initHowSteps();
   initCurrentNavLink();
