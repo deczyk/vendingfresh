@@ -86,6 +86,9 @@ export function buildKonfiguratorFields(payload) {
     vf_model: model,
     vf_model_nazwa: MODEL_LABELS[model] || '',
     vf_opcje: opcje.slice(0, 15),
+    // Id opcji i lokalizacja - serwer SZS liczy z nich cene automatu w ofercie (WestVend, Sielaff Combi-M).
+    vf_opcje_id: Array.isArray(payload.platnosci) ? payload.platnosci.filter((v) => typeof v === 'string').slice(0, 15) : [],
+    vf_lokalizacja: typeof payload.lokalizacja === 'string' ? payload.lokalizacja.slice(0, 40) : '',
     konfiguracja,
   };
 }

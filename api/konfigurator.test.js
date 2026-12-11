@@ -137,6 +137,8 @@ describe('buildKonfiguratorFields (oferta jak na sklepzastodola.pl)', () => {
     expect(body.vf_model).toBe('wv_hybrid');
     expect(body.vf_model_nazwa).toBe('WV Hybrid');
     expect(body.vf_opcje).toContain('Płatność kartą i BLIK');
+    expect(Array.isArray(body.vf_opcje_id)).toBe(true);
+    expect(body.vf_opcje_id.length).toBeGreaterThan(0);
     expect(body.konfiguracja).toContain('Model: WV Hybrid');
     expect(body.konfiguracja).toContain('Produkty: jajka');
   });
