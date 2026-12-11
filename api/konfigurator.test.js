@@ -125,3 +125,24 @@ describe('buildLeadsRequestBody', () => {
     expect(buildLeadsRequestBody({ model: 'zakup', linia: 'ole', modelAutomatu: 'doradzcie', telefon: '1' }).offer_config).toBeUndefined();
   });
 });
+
+describe('buildKonfiguratorFields (oferta jak na sklepzastodola.pl)', () => {
+  it('marks a Polish configurator lead and sends readable choices', () => {
+    const body = buildLeadsRequestBody({
+      linia: 'smart', modelAutomatu: 'wv_hybrid', platnosci: ['winda', 'karta_blik'], produkty: ['jajka'],
+      telefon: '600000000', email: 'a@b.pl', rodo: true,
+    }, null, 'konfigurator');
+    expect(body.vf_konfigurator).toBe(true);
+    expect(body.vf_linia).toBe('smart');
+    expect(body.vf_model).toBe('wv_hybrid');
+    expect(body.vf_model_nazwa).toBe('WV Hybrid');
+    expect(body.vf_opcje).toContain('Płatność kartą i BLIK');
+    expect(body.konfiguracja).toContain('Model: WV Hybrid');
+    expect(body.konfiguracja).toContain('Produkty: jajka');
+  });
+
+  it('does not mark foreign inquiries or contact forms', () => {
+    expect(buildLeadsRequestBody({ jezyk: 'en', telefon: '1' }, null, 'konfigurator').vf_konfigurator).toBeUndefined();
+    expect(buildLeadsRequestBody({ telefon: '1' }, null, 'kontakt').vf_konfigurator).toBeUndefined();
+  });
+});

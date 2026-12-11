@@ -26,7 +26,71 @@ export function validateLeadPayload(body) {
   return null;
 }
 
-export function buildLeadsRequestBody(payload, aiSummary = null) {
+// Czytelne nazwy wyborów z konfiguratora (wartości z konfigurator.html) - do oferty dla klienta.
+const LINIA_LABELS = { smart: 'Smart — WestVend', premium: 'Premium — Sielaff', ole: 'OLE — automaty specjalne', doradzcie: 'do doradzenia' };
+const MODEL_LABELS = {
+  wv_hybrid: 'WV Hybrid', wv_8: 'WV 8',
+  siline_snack_combi: 'SiLine Snack & Combi', sn48: 'SN48', siline_gf: 'SiLine GF', robimat_x: 'Robimat X',
+  seria_fk: 'Seria FK', outdoor: 'Outdoor (RO)', siline_public: 'SiLine Public (RP)',
+};
+const OPTION_LABELS = {
+  uklad_spiral_pod_produkty: 'Układ spiral pod produkty klienta', weryfikacja_wieku: 'Weryfikacja wieku', alarm: 'Alarm',
+  zamek_bezpieczenstwa: 'Zamek bezpieczeństwa', mocowanie_podloga_sciana: 'Mocowanie do podłogi lub ściany',
+  indywidualna_okleina: 'Indywidualna okleina', wersja_outdoor: 'Wersja zewnętrzna / daszek outdoor',
+  szkolenie_na_miejscu: 'Szkolenie na miejscu', winda: 'Winda — delikatne wydawanie', bariera_swietlna: 'Bariera świetlna',
+  spirale_i_popychacze: 'Spirale i popychacze pod kształt opakowań', pakiet_designu_led: 'Pakiet designu A — panel LED',
+  panel_antywandalowy: 'Panel antywandalowy 8 mm', rama_antywlamaniowa_keso: 'Rama antywłamaniowa (KESO)',
+  ogrzewanie_przeciwmrozowe: 'Ogrzewanie przeciwmrozowe', szyba_uv: 'Szyba bezpieczna z filtrem UV',
+  panel_tylny_reklama: 'Dodatkowy panel tylny na reklamę', automat_do_kawy: 'Automat do kawy obok',
+  rozmiar_na_wymiar: 'Rozmiar automatu pod miejsce klienta', komory_na_wymiar: 'Komory na wymiar produktów',
+  kilka_temperatur: 'Różne temperatury w komorach', oklejenie: 'Oklejenie z logo i napisami', ekran: 'Ekran z logo',
+  karta_blik: 'Płatność kartą i BLIK', gotowka: 'Płatność gotówką', telemetria: 'Telemetria',
+};
+const PRODUCT_LABELS = {
+  chleb: 'chleb', jajka: 'jajka', sery: 'sery', nabial: 'nabiał', ziemniaki: 'ziemniaki', warzywa: 'warzywa', owoce: 'owoce',
+  mieso: 'mięso', wedliny: 'wędliny', dania: 'dania gotowe', miod: 'miód', przetwory: 'przetwory', napoje: 'napoje',
+  kwiaty: 'kwiaty', ciastka: 'ciastka i słodycze',
+};
+
+/**
+ * Pola konfiguratora (nie zagranicznego formularza) dla sklepzastodola.pl/api/leads: dzięki
+ * vf_konfigurator serwer traktuje zgłoszenie 1:1 jak konfigurator SZS - konfiguracja na karcie
+ * klienta i w powiadomieniach, a klient dostaje mail z ofertą + PDF.
+ */
+export function buildKonfiguratorFields(payload) {
+  const linia = payload.linia || '';
+  const model = ['smart', 'premium', 'ole'].includes(linia) && payload.modelAutomatu && payload.modelAutomatu !== 'doradzcie'
+    ? String(payload.modelAutomatu) : '';
+  const opcje = [
+    ...(Array.isArray(payload.opcjeLinii) ? payload.opcjeLinii : []),
+    ...(payload.kolorObudowy ? [`Kolor obudowy: ${payload.kolorObudowy}`] : []),
+    ...(Array.isArray(payload.platnosci) ? payload.platnosci.map((v) => OPTION_LABELS[v] || v) : []),
+  ].map(String).filter(Boolean);
+  const produkty = [
+    ...(Array.isArray(payload.produkty) ? payload.produkty.map((v) => PRODUCT_LABELS[v] || v) : []),
+    ...(payload.produktInne ? [payload.produktInne] : []),
+  ];
+  const konfiguracja = [
+    linia ? `Linia: ${LINIA_LABELS[linia] || linia}` : '',
+    model ? `Model: ${MODEL_LABELS[model] || model.replace(/^ole_/, 'OLE ').replace(/_/g, ' ').toUpperCase()}` : '',
+    Array.isArray(payload.oleOpcje) && payload.oleOpcje.length ? `Płatności OLE: ${payload.oleOpcje.join(', ')}` : '',
+    opcje.length ? `Opcje: ${opcje.join(', ')}` : '',
+    payload.liczbaAutomatow && payload.liczbaAutomatow !== '1' ? `Liczba automatów: ${payload.liczbaAutomatow}` : '',
+    produkty.length ? `Produkty: ${produkty.join(', ')}` : '',
+    payload.temperatura ? `Temperatura: ${payload.temperatura}` : '',
+    payload.lokalizacja ? `Lokalizacja: ${payload.lokalizacja}${payload.miejscowoscTyp ? ` (${payload.miejscowoscTyp})` : ''}` : '',
+  ].filter(Boolean).join(' | ');
+  return {
+    vf_konfigurator: true,
+    vf_linia: linia,
+    vf_model: model,
+    vf_model_nazwa: MODEL_LABELS[model] || '',
+    vf_opcje: opcje.slice(0, 15),
+    konfiguracja,
+  };
+}
+
+export function buildLeadsRequestBody(payload, aiSummary = null, typ = 'kontakt') {
   const produkty = Array.isArray(payload.produkty) && payload.produkty.length > 0
     ? payload.produkty.join(', ')
     : (payload.produktInne || '');
@@ -72,6 +136,8 @@ export function buildLeadsRequestBody(payload, aiSummary = null) {
     miejscowosc: payload.miejscowoscKontakt || '',
     website: payload.website || '',
     notes: notesWithSummary,
+    // Konfigurator po polsku (nie zagraniczny formularz z polem jezyk) = oferta jak na sklepzastodola.pl.
+    ...(typ === 'konfigurator' && !payload.jezyk ? buildKonfiguratorFields(payload) : {}),
     // Automat OLE: panel liczy cenę z cennika serwera i otwiera konfigurator oferty z tym wyborem.
     ...(payload.linia === 'ole' && /^ole_[a-z0-9_]+$/.test(String(payload.modelAutomatu || ''))
       ? { offer_config: { products: ['ole'], ole: { model: payload.modelAutomatu, opcje: Array.isArray(payload.oleOpcje) ? payload.oleOpcje : [] } } }
@@ -79,11 +145,11 @@ export function buildLeadsRequestBody(payload, aiSummary = null) {
   };
 }
 
-async function sendToLeadsApi(payload, aiSummary) {
+async function sendToLeadsApi(payload, aiSummary, typ) {
   const response = await fetch(LEADS_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(buildLeadsRequestBody(payload, aiSummary)),
+    body: JSON.stringify(buildLeadsRequestBody(payload, aiSummary, typ)),
   });
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
@@ -107,7 +173,7 @@ export default async function handler(req, res) {
     // Best effort: a missing key or a failed AI call just sends the lead without a summary.
     const aiSummary =
       req.body.typ === 'konfigurator' ? await summarizeLead(req.body.payload, getClaudeClient()) : null;
-    await sendToLeadsApi(req.body.payload, aiSummary);
+    await sendToLeadsApi(req.body.payload, aiSummary, req.body.typ);
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error('konfigurator handler error', err);
