@@ -1,7 +1,8 @@
 // Polskie karty techniczne automatow OLE (public/ole/karty/<id>-pl.pdf).
 // Strona 1: dane po polsku (modele.json - te same dane co w ofertach, z kart producenta
-// olevending.es), dalej oryginalne strony karty producenta (j. hiszpanski) - dokleja je merge.py.
-// Bez cen. Uruchomienie: node scripts/karty-ole/render.mjs <katalog z PDF producenta>
+// olevending.es), dalej strony karty producenta przetlumaczone na polski (tlumacz.py) - dokleja je merge.py.
+// Bez cen. Uruchomienie: python3 scripts/karty-ole/tlumacz.py <PDF producenta> <katalog JPEG>,
+// potem node scripts/karty-ole/render.mjs <katalog JPEG z tlumacz.py>
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -10,8 +11,10 @@ import { execFileSync } from 'node:child_process';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, '../..');
-const origDir = process.argv[2] || '';
+const origDir = process.argv[2] || ''; // katalog z przetlumaczonymi stronami producenta (JPEG)
 const outDir = path.join(root, 'public/ole/karty');
+// modele bez dolaczanych stron producenta (brak karty albo karta z cenami producenta)
+const BEZ_STRON_PRODUCENTA = ['ole_in_one', 'ole_protein'];
 fs.mkdirSync(outDir, { recursive: true });
 const modele = JSON.parse(fs.readFileSync(path.join(dir, 'modele.json'), 'utf8'));
 const fontsDir = path.join(root, 'scripts/catalog/fonts');
@@ -55,9 +58,9 @@ h2{font-family:F;font-size:16px;color:#0E5C5C;margin:0 0 6px}
 <div class="main">
 <div class="foto">${img ? `<img src="${img}" alt="">` : ''}</div>
 <div class="dane"><h2>Dane techniczne</h2><table>${rows}</table>
-<div class="box"><b>Dobrze wiedzieć:</b> automat oklejamy Twoim logo i napisami. Transport z Hiszpanii i montaż wyceniamy osobno. Możesz kupić za gotówkę, w leasingu albo z dofinansowaniem (ARiMR).${m.kitAutonomii ? '<br><b>Uwaga:</b> praca bez przyłącza wody wymaga kitu autonomii (wycena osobno).' : ''}<br>Aktualna cena: <b>vendingfresh.pl/automaty-ole</b></div>
+<div class="box"><b>Dobrze wiedzieć:</b> automat oklejamy Twoim logo i napisami. Transport z Hiszpanii i montaż wyceniamy osobno. Możesz kupić za gotówkę, w leasingu albo z dofinansowaniem (ARiMR).${m.kitAutonomii ? '<br><b>Uwaga:</b> praca bez przyłącza wody wymaga kitu autonomii (wycena osobno).' : ''}<br>Cenę i wyposażenie dobierzesz w konfiguratorze: <a href="https://vendingfresh.pl/konfigurator" style="color:#0E5C5C;font-weight:700">vendingfresh.pl/konfigurator</a></div>
 </div></div>
-<div class="foot"><span>Producent: OLE Vending (Hiszpania). Dane z karty producenta; ${origDir ? 'oryginalna karta (j. hiszpański) na kolejnych stronach.' : 'szczegóły potwierdzamy przy wycenie.'}</span><span>kontakt@vendingfresh.pl · +48 735 115 427</span></div>
+<div class="foot"><span>Producent: OLE Vending (Hiszpania). Dane z karty producenta; ${origDir && !BEZ_STRON_PRODUCENTA.includes(m.id) ? 'na kolejnych stronach karta producenta w tłumaczeniu na polski.' : 'szczegóły potwierdzamy przy wycenie.'}</span><span>kontakt@vendingfresh.pl · +48 735 115 427</span></div>
 </div></body></html>`;
 }
 
