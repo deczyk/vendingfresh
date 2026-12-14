@@ -1,5 +1,6 @@
 import { classifyLink, track } from './analytics';
 import { initSearch } from './search';
+import './ceny-automatow';
 
 function initNav(): void {
   const toggle = document.getElementById('nav-toggle');

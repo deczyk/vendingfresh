@@ -1885,3 +1885,15 @@ h2 em, h1 em {
 .site-search__empty { padding: 20px; font-size: 15px; color: var(--color-secondary); }
 .site-search__empty a { color: var(--color-primary); font-weight: 700; }
 @media (max-width: 1320px) { .search-btn { margin-left: 0; margin-right: 6px; } }
+
+/* Ceny modeli i karty PDF pod zdjęciem (ceny z src/ceny-automatow.ts) */
+.model-pdf { position: relative; display: block; overflow: hidden; color: inherit; text-decoration: none; }
+.model-pdf__badge { position: absolute; right: 12px; bottom: 12px; background: rgba(255, 253, 248, 0.94); color: var(--color-primary); border: 1px solid var(--color-line); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-sm); transition: background .25s, color .25s; }
+.model-pdf:hover .model-pdf__badge, .model-pdf:focus-visible .model-pdf__badge { background: var(--color-primary); color: #fff; }
+.model-plan .model-pdf { align-self: center; }
+.model-price { margin: 6px 0 10px; font-weight: 800; color: var(--color-primary); font-size: 18px; }
+.model-price__brutto { display: block; font-weight: 400; font-size: 13px; color: var(--color-secondary); }
+.model-price--quote .model-price__val { font-size: 15px; font-weight: 700; color: var(--color-secondary); }
+.wv-card__price { font-weight: 800; color: var(--color-primary); }
+.model-plan--featured .model-price { color: var(--color-accent-soft); }
+.model-plan--featured .model-price__brutto { color: rgba(255, 255, 255, 0.78); }

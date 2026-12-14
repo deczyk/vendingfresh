@@ -1,0 +1,469 @@
+[
+ {
+  "id": "ole_bio",
+  "nazwa": "OLE BIO",
+  "grupa": "farm",
+  "krotko": "28 szafek — jajka, pieczywo, warzywa, owoce, kwiaty, produkty z gospodarstwa",
+  "specs": [
+   [
+    "Wydawanie",
+    "28 szafek, do 60 wyborów — klient wybiera na ekranie, szafka się otwiera"
+   ],
+   [
+    "Temperatura",
+    "od +4 °C do +25 °C, chłodzenie R290 / R452a"
+   ],
+   [
+    "Ekran",
+    "32\" dotykowy w module sterującym"
+   ],
+   [
+    "Płatności",
+    "monety i banknoty; terminal kartowy opcjonalnie"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "moduł sterujący 1920 × 540 × 780 mm, moduł z szafkami 2160 × 1185 × 700 mm"
+   ],
+   [
+    "Zasilanie",
+    "120 W, 110–240 V AC, 50–60 Hz"
+   ],
+   [
+    "Oświetlenie",
+    "LED"
+   ],
+   [
+    "Interfejs",
+    "MDB / DEX"
+   ],
+   [
+    "Obudowa",
+    "kolor / oklejenie do personalizacji"
+   ],
+   [
+    "Masa",
+    "360 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_50_lift",
+  "nazwa": "OLE 50 LIFT",
+  "grupa": "farm",
+  "krotko": "Z windą — delikatne produkty: jajka, słoiki, szkło",
+  "specs": [
+   [
+    "Wydawanie",
+    "winda, fotokomórka potwierdza wydanie"
+   ],
+   [
+    "Pojemność",
+    "50 wyborów na 6 półkach"
+   ],
+   [
+    "Temperatura",
+    "strefa chłodzona +3/+4 °C, separator 3–15 °C; otoczenie poniżej 25 °C"
+   ],
+   [
+    "Płatności",
+    "monety i banknoty; karta i telemetria opcjonalnie"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1940 × 1130 × 875 mm"
+   ],
+   [
+    "Masa",
+    "320 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_140_lift",
+  "nazwa": "OLE 140 LIFT",
+  "grupa": "farm",
+  "krotko": "Duży z windą i ekranem 21,5\" — większe i delikatne produkty",
+  "specs": [
+   [
+    "Wydawanie",
+    "winda do strefy odbioru"
+   ],
+   [
+    "Pojemność",
+    "360–960 sztuk, zależnie od rozmiaru produktu"
+   ],
+   [
+    "Temperatura",
+    "od +2/+3 °C do +25 °C"
+   ],
+   [
+    "Ekran",
+    "21,5\" dotykowy — reklamy i zdjęcia"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1830 × 1372 × 840 mm"
+   ],
+   [
+    "Masa",
+    "340–350 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_frost",
+  "nazwa": "OLE FROST",
+  "grupa": "farm",
+  "krotko": "Mroźniczy — lody, mrożonki, dania mrożone (do −20 °C)",
+  "specs": [
+   [
+    "Temperatura",
+    "od 0 °C do −20 °C"
+   ],
+   [
+    "Pojemność",
+    "do 54 wyborów, 300–360 sztuk"
+   ],
+   [
+    "Ekran",
+    "10\" dotykowy, fotokomórka, alarm"
+   ],
+   [
+    "Płatności",
+    "monety, banknoty; karta i telemetria opcjonalnie"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1940 × 1180 × 855 mm"
+   ],
+   [
+    "Masa",
+    "480 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_27",
+  "nazwa": "OLE 27",
+  "grupa": "snack",
+  "krotko": "Spiralny, 30 wyborów — przekąski i napoje",
+  "specs": [
+   [
+    "Pojemność",
+    "30 wyborów na 6 półkach"
+   ],
+   [
+    "Temperatura",
+    "strefa chłodzona +3 °C, separator 3–15 °C; otoczenie poniżej 25 °C"
+   ],
+   [
+    "Płatności",
+    "monety i banknoty; karta i telemetria opcjonalnie"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1940 × 743 × 863 mm"
+   ],
+   [
+    "Masa",
+    "ok. 240 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_40",
+  "nazwa": "OLE 40",
+  "grupa": "snack",
+  "krotko": "Spiralny, 40 wyborów — przekąski, napoje, woda",
+  "specs": [
+   [
+    "Pojemność",
+    "40 wyborów na 6 półkach"
+   ],
+   [
+    "Temperatura",
+    "strefa chłodzona +3/+4 °C, separator 3–15 °C; otoczenie poniżej 25 °C"
+   ],
+   [
+    "Płatności",
+    "monety i banknoty; karta i telemetria opcjonalnie"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1940 × 1034 × 830 mm"
+   ],
+   [
+    "Masa",
+    "300 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_50",
+  "nazwa": "OLE 50",
+  "grupa": "snack",
+  "krotko": "Spiralny, 50 wyborów — do miejsc z większym ruchem",
+  "specs": [
+   [
+    "Pojemność",
+    "50 wyborów na 6 półkach"
+   ],
+   [
+    "Temperatura",
+    "strefa chłodzona +3/+4 °C, separator 3–15 °C; otoczenie poniżej 25 °C"
+   ],
+   [
+    "Zabezpieczenia",
+    "wzmocniony wrzutnik monet, podwójna szyba, zamek centralny"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1940 × 1130 × 875 mm"
+   ],
+   [
+    "Masa",
+    "320 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_street_food",
+  "nazwa": "OLE STREET FOOD",
+  "grupa": "hot",
+  "krotko": "Gorące dania podgrzewane w ok. 90 s",
+  "specs": [
+   [
+    "Podgrzewanie",
+    "od 0 °C do +80 °C, ok. 90 s"
+   ],
+   [
+    "Pojemność",
+    "60–100 porcji, do 70 wyborów"
+   ],
+   [
+    "Ekran",
+    "21,5\" dotykowy, zarządzanie online, 4G/Wi-Fi"
+   ],
+   [
+    "Zasilanie",
+    "maks. 3 kW, gniazdo 16 A"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "2 moduły: 1920 × 540 × 780 mm i 2160 × 1185 × 700 mm"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_pizza",
+  "nazwa": "OLE PIZZA",
+  "grupa": "hot",
+  "krotko": "Pizza pieczona w automacie w kilka minut",
+  "specs": [
+   [
+    "Pojemność",
+    "69 pizz, 6–12 rodzajów, średnica 23–30 cm"
+   ],
+   [
+    "Przechowywanie",
+    "od +3 °C do −18 °C"
+   ],
+   [
+    "Ekran",
+    "18,5\" dotykowy + 55\" ekran reklamowy"
+   ],
+   [
+    "Zasilanie",
+    "maks. 9 kW"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "2275 × 1790 × 974 mm"
+   ],
+   [
+    "Masa",
+    "650 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_fry_box",
+  "nazwa": "OLE FRY-BOX",
+  "grupa": "hot",
+  "krotko": "Frytownica — frytki, nuggetsy, krokiety, ponad 20 pozycji",
+  "specs": [
+   [
+    "Smażenie",
+    "olej 170–180 °C, dwa zbiorniki, system przeciwpożarowy"
+   ],
+   [
+    "Przechowywanie",
+    "od −3 °C do +3 °C"
+   ],
+   [
+    "Ekran",
+    "32\" dotykowy, alerty stanów i awarii na telefon"
+   ],
+   [
+    "Zasilanie",
+    "maks. 9,3 kW"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "2150 × 1790 × 1040 mm"
+   ],
+   [
+    "Masa",
+    "750 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_ramen",
+  "nazwa": "OLE RAMEN",
+  "grupa": "hot",
+  "krotko": "Zupy ramen zalewane gorącą wodą na miejscu",
+  "specs": [
+   [
+    "Wydawanie",
+    "spirale, do 8 wyborów na 6 rzędach"
+   ],
+   [
+    "Gorąca woda",
+    "system w automacie"
+   ],
+   [
+    "Zarządzanie",
+    "telemetria w chmurze: stany i sprzedaż"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1920 × 1350 × 768 mm"
+   ],
+   [
+    "Masa",
+    "310 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_cafetin",
+  "nazwa": "OLE CAFETÍN 2.0",
+  "grupa": "kawa",
+  "krotko": "Kawa z ziaren na blat — biuro, agroturystyka, sklep",
+  "specs": [
+   [
+    "Napoje",
+    "espresso z ziaren, napoje rozpuszczalne, herbata, woda"
+   ],
+   [
+    "Ekran",
+    "7\" dotykowy, 12 przycisków"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "645 × 396 × 580 mm (na blat)"
+   ],
+   [
+    "Masa",
+    "31,5 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ },
+ {
+  "id": "ole_400",
+  "nazwa": "OLE 400",
+  "grupa": "kawa",
+  "krotko": "Wolnostojący automat do kawy, do 400 kubków",
+  "specs": [
+   [
+    "Napoje",
+    "espresso, cappuccino, czekolada, herbata — do 32 wyborów"
+   ],
+   [
+    "Pojemność",
+    "do 400 kubków"
+   ],
+   [
+    "Zasilanie",
+    "230 V, 1,8–2,25 kW"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1630 × 735 × 620 mm"
+   ],
+   [
+    "Masa",
+    "132,5 kg"
+   ]
+  ],
+  "kitAutonomii": true
+ },
+ {
+  "id": "ole_in_one",
+  "nazwa": "OLE IN ONE",
+  "grupa": "kawa",
+  "krotko": "Kawa + przekąski i napoje w jednym automacie",
+  "specs": [
+   [
+    "Wydawanie",
+    "gorące napoje + 8 spiral na 4 półkach, duża komora odbioru"
+   ],
+   [
+    "Przyłącze wody",
+    "3/4\", 0,5–6,5 bar"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "2005 × 820 × 680 mm"
+   ],
+   [
+    "Masa",
+    "155 kg"
+   ]
+  ],
+  "kitAutonomii": true
+ },
+ {
+  "id": "ole_protein",
+  "nazwa": "OLE PROTEIN",
+  "grupa": "kawa",
+  "krotko": "Shake'i proteinowe na zimno i na ciepło — siłownie, kluby",
+  "specs": [
+   [
+    "Przygotowanie",
+    "4 zamknięte miksery, dozowanie z 8 pojemników po 4 kg"
+   ],
+   [
+    "Ekran",
+    "27\" dotykowy, automatyczne mycie"
+   ],
+   [
+    "Zasilanie",
+    "2,7 kW"
+   ],
+   [
+    "Wymiary (wys. × szer. × gł.)",
+    "1855 × 664 × 720 mm"
+   ],
+   [
+    "Masa",
+    "150–180 kg"
+   ]
+  ],
+  "kitAutonomii": false
+ }
+]
