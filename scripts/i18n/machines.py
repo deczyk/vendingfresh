@@ -136,3 +136,28 @@ SMART = {
            ('wv-8', '🥤', 'Westvend WV 8', 'Klasický automat bez výťahu — produkty padajú do výdajnej priehradky, preto sa hodí pre produkty, ktorým to nevadí.', ['Nápoje, snacky, čokoláda, PET fľaše', 'Najnižšie vstupné náklady v našej ponuke', 'Do interiérov a na zastrešené miesta', 'Polep s vaším logom, kúpa aj na leasing'])],
    note='Automaty radu Smart sú určené do interiérov a na zastrešené miesta, nie na trvalú prevádzku vonku — na vonkajšie umiestnenie zvoľte vonkajšiu verziu radu Premium. Presnú špecifikáciu, dostupnosť na sklade a dobu dodania potvrdíme v ponuke.', premium='Rad Premium · Sielaff', offer_note='Predávame dva rady: <strong>Smart</strong> (Westvend) za výhodnejšiu cenu a <strong>Premium</strong> (Sielaff) s plnou ponukou modelov.'),
 }
+
+# Karty PDF (klik w zdjęcie pobiera plik) i ceny sprzedaży netto w PLN.
+# Sielaff: oficjalne broszury EN producenta; WestVend: nasze karty PL (brak wersji EN).
+PDF = {'siline-snack-combi': '/sielaff/karty-en/sielaff-siline-snack-combi-en.pdf', 'sn48': '/sielaff/karty-en/sielaff-sn48-en.pdf',
+       'siline-gf': '/sielaff/karty-en/sielaff-siline-gf-en.pdf', 'robimat-x': '/sielaff/karty-en/sielaff-robimat-x-en.pdf',
+       'fk-series': '/sielaff/karty-en/sielaff-fk-series-en.pdf', 'outdoor': '/sielaff/karty-en/sielaff-outdoor-en.pdf',
+       'siline-public': '/sielaff/karty-en/sielaff-siline-public-en.pdf', 'siamonie': '/sielaff/karty-en/sielaff-siamonie-smart-en.pdf',
+       'siline-hg': '/sielaff/karty-en/sielaff-siline-hg-ts7-en.pdf', 'sione': '/sielaff/karty-en/sielaff-sione-en.pdf',
+       'wv-hybrid': '/westvend/karty/westvend-wv-hybrid-pl.pdf', 'wv-8': '/westvend/karty/westvend-wv-8-pl.pdf'}
+# (klucz w cenniku serwera, cena startowa netto PLN, czy „od”) — skrypt src/ceny-automatow.ts podmienia na aktualne.
+CENA = {'siline-snack-combi': ('sielaff:siline_snack_combi', 63059, True), 'sn48': ('sielaff:sn48', None, True),
+        'siline-gf': ('sielaff:siline_gf', None, True), 'robimat-x': ('sielaff:robimat_x', None, True),
+        'fk-series': ('sielaff:seria_fk', None, True), 'outdoor': ('sielaff:outdoor', 75570, True),
+        'siline-public': ('sielaff:siline_public', 75600, True), 'siamonie': ('sielaff:siamonie', None, True),
+        'siline-hg': ('sielaff:siline_hg', None, True), 'sione': ('sielaff:sione', None, True),
+        'wv-hybrid': ('westvend:wvhybrid', 42500, False), 'wv-8': ('westvend:wv8', 27200, False)}
+KURS_STARTOWY = 4.46
+PRICE_TXT = {
+    'en': {'od': 'from ', 'net': 'net', 'quote': 'Price: on request', 'badge': '📄 Spec PDF', 'title': 'Download the spec sheet (PDF)',
+           'note': 'Prices are net (excl. VAT) in PLN; the EUR value is indicative (daily NBP exchange rate). Transport outside Poland, installation and wrap are quoted per project.'},
+    'cs': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na dotaz', 'badge': '📄 Technický list PDF', 'title': 'Stáhnout technický list (PDF)',
+           'note': 'Ceny jsou bez DPH v PLN; hodnota v EUR je orientační (denní kurz NBP). Doprava mimo Polsko, instalace a polep se oceňují podle projektu.'},
+    'sk': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na vyžiadanie', 'badge': '📄 Technický list PDF', 'title': 'Stiahnuť technický list (PDF)',
+           'note': 'Ceny sú bez DPH v PLN; hodnota v EUR je orientačná (denný kurz NBP). Doprava mimo Poľska, inštalácia a polep sa oceňujú podľa projektu.'},
+}

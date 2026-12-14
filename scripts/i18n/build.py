@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import LANGS, LOCALE, PAGES, SOLUTIONS, T, MATS, MAT_COLORS, MAT_ICONS, IMG, ICON, url
 from pages import P
 from solutions import S, SEC
-from machines import M, IMGS, GROUPS, NAMES, SMART, SMART_IMG
+from machines import M, IMGS, GROUPS, NAMES, SMART, SMART_IMG, PDF, CENA, KURS_STARTOWY, PRICE_TXT
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BASE = 'https://vendingfresh.pl'
@@ -466,6 +466,26 @@ def thanks(lang):
     write(rel, head(lang, 'thanks', p['thx_title'], p['thx_p'], noindex=True) + body + foot(lang))
     return rel
 
+def _num(n, lang):
+    s = f'{round(n):,}'
+    return s if lang == 'en' else s.replace(',', ' ')
+
+def price_html(mid, lang):
+    key, netto, od = CENA[mid]
+    pt = PRICE_TXT[lang]
+    if not netto:
+        return f'<p class="model-price model-price--quote" data-cena="{key}"><span class="model-price__val">{pt["quote"]}</span></p>'
+    pln = f'PLN {_num(netto, lang)}' if lang == 'en' else f'{_num(netto, lang)} PLN'
+    v = _num(round(netto / KURS_STARTOWY / 100) * 100, lang)
+    eur = f'≈ €{v}' if lang == 'en' else f'≈ {v} €'
+    return (f'<p class="model-price" data-cena="{key}"><span class="model-price__val">{pt["od"] if od else ""}{pln} {pt["net"]}</span> '
+            f'<span class="model-price__brutto">({eur})</span></p>')
+
+def pdf_link(mid, lang, name, img):
+    pt = PRICE_TXT[lang]
+    return (f'<a class="model-pdf" href="{PDF[mid]}" download title="{pt["title"]} — {e(name)}" data-track="karta-pdf">'
+            f'{img}<span class="model-pdf__badge">{pt["badge"]}</span></a>')
+
 def machines(lang):
     t, m = T[lang], M[lang]
     sections = ''
@@ -479,9 +499,10 @@ def machines(lang):
             rows = '\n'.join(f'                <div class="spec-table__row"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in specs)
             cards += f'''
           <div class="model-card model-card--photo" id="{mid}">
-            <img class="model-card__img" width="{w}" height="{hgt}" src="{src}" alt="Sielaff {e(name)}" loading="lazy">
+            {pdf_link(mid, lang, name, f'<img class="model-card__img" width="{w}" height="{hgt}" src="{src}" alt="Sielaff {e(name)}" loading="lazy">')}
             <div class="model-card__body">
               <h3>{name}</h3>
+              {price_html(mid, lang)}
               <p>{txt}</p>
               <dl class="spec-table">
 {rows}
@@ -501,8 +522,9 @@ def machines(lang):
     sm = SMART[lang]
     smart_cards = ''.join(f'''
           <article class="model-plan{' model-plan--featured' if i == 0 else ''}{' model-plan--photo' if mid in SMART_IMG else ''}" id="{mid}">
-            {f'<img class="model-plan__img" src="{SMART_IMG[mid][0]}" width="{SMART_IMG[mid][1]}" height="{SMART_IMG[mid][2]}" alt="{name}" loading="lazy">' if mid in SMART_IMG else f'<span class="model-plan__icon" aria-hidden="true">{icon}</span>'}
+            {pdf_link(mid, lang, name, f'<img class="model-plan__img" src="{SMART_IMG[mid][0]}" width="{SMART_IMG[mid][1]}" height="{SMART_IMG[mid][2]}" alt="{name}" loading="lazy">') if mid in SMART_IMG else f'<span class="model-plan__icon" aria-hidden="true">{icon}</span>'}
             <h3>{name}</h3>
+            {price_html(mid, lang) if mid in CENA else ''}
             <p class="model-plan__for">{txt}</p>
             <ul class="model-plan__list">
 {''.join(f'              <li>{x}</li>' + chr(10) for x in bullets)}            </ul>
@@ -516,7 +538,7 @@ def machines(lang):
         <p>{sm['intro']}</p>
         <div class="models-grid">{smart_cards}
         </div>
-        <p class="models-note">{sm['note']}</p>
+        <p class="models-note">{sm['note']} {PRICE_TXT[lang]['note']}</p>
         <p class="eyebrow" style="margin-top:40px">{sm['premium']}</p>
       </div>
     </section>
