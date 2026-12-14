@@ -154,10 +154,10 @@ CENA = {'siline-snack-combi': ('sielaff:siline_snack_combi', 63059, True), 'sn48
         'wv-hybrid': ('westvend:wvhybrid', 42500, False), 'wv-8': ('westvend:wv8', 27200, False)}
 KURS_STARTOWY = 4.46
 PRICE_TXT = {
-    'en': {'od': 'from ', 'net': 'net', 'quote': 'Price: on request', 'badge': '📄 Spec PDF', 'title': 'Download the spec sheet (PDF)',
+    'en': {'od': 'from ', 'net': 'net', 'quote': 'Price: on request', 'badge': '📄 Spec PDF', 'title': 'Open the spec sheet (PDF)',
            'note': 'Prices are net (excl. VAT) in PLN; the EUR value is indicative (daily NBP exchange rate). Transport outside Poland, installation and wrap are quoted per project.'},
-    'cs': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na dotaz', 'badge': '📄 Technický list PDF', 'title': 'Stáhnout technický list (PDF)',
+    'cs': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na dotaz', 'badge': '📄 Technický list PDF', 'title': 'Otevřít technický list (PDF)',
            'note': 'Ceny jsou bez DPH v PLN; hodnota v EUR je orientační (denní kurz NBP). Doprava mimo Polsko, instalace a polep se oceňují podle projektu.'},
-    'sk': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na vyžiadanie', 'badge': '📄 Technický list PDF', 'title': 'Stiahnuť technický list (PDF)',
+    'sk': {'od': 'od ', 'net': 'bez DPH', 'quote': 'Cena: na vyžiadanie', 'badge': '📄 Technický list PDF', 'title': 'Otvoriť technický list (PDF)',
            'note': 'Ceny sú bez DPH v PLN; hodnota v EUR je orientačná (denný kurz NBP). Doprava mimo Poľska, inštalácia a polep sa oceňujú podľa projektu.'},
 }

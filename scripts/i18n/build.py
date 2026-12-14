@@ -483,7 +483,7 @@ def price_html(mid, lang):
 
 def pdf_link(mid, lang, name, img):
     pt = PRICE_TXT[lang]
-    return (f'<a class="model-pdf" href="{PDF[mid]}" download title="{pt["title"]} — {e(name)}" data-track="karta-pdf">'
+    return (f'<a class="model-pdf" href="{PDF[mid]}" target="_blank" rel="noopener" title="{pt["title"]} — {e(name)}" data-track="karta-pdf">'
             f'{img}<span class="model-pdf__badge">{pt["badge"]}</span></a>')
 
 def machines(lang):
