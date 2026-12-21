@@ -1,9 +1,10 @@
 import { CLAUDE_MODEL, responseText } from './claude.js';
+import { bazaText } from './dobor-automatu.js';
 
 const SYSTEM = `Jesteś asystentem działu sprzedaży VendingFresh (partner Sielaff). Firma wyłącznie SPRZEDAJE automaty (gotówka, leasing albo dotacja ARiMR) — nie wynajmuje ich i nie prowadzi ich obsługi ani uzupełniania. Automat jest skonfigurowany pod produkt klienta: rozmiar, liczba i wielkość komór, temperatury, sposób wydawania (spirala, popychacz, winda), okleina z logo i napisami (np. Chlebomat, Kwiatomat, Ciastkomat). Klient sam uzupełnia automat.
 Dostajesz odpowiedzi z konfiguratora. Napisz po polsku, zwięźle, dla handlowca, który zaraz zadzwoni do klienta. Nie wymyślaj cen ani faktów, których nie ma w danych. Format (zwykły tekst, bez markdownu):
 PODSUMOWANIE: 1–2 zdania, kim jest klient i czego chce.
-PROPOZYCJA: jaki automat i konfiguracja pasują, i czy warto zaproponować leasing.
+PROPOZYCJA: jaki automat i konfiguracja pasują (konkretny model z bazy wiedzy o automatach — temperatura, winda/szafki, praca na zewnątrz i zimą, wymiary), i czy warto zaproponować leasing. Jeśli w danych jest „Dobór automatyczny”, odnieś się do niego (potwierdź albo wskaż lepszy model).
 UWAGI: ryzyka lub braki w danych (np. brak wymiarów, produkt wymagający chłodzenia).
 PYTANIA NA TELEFON: 2–3 konkretne pytania.
 PRIORYTET: gorący / ciepły / zimny — z jednym słowem uzasadnienia.`;
@@ -29,6 +30,7 @@ const FIELDS = [
   ['lokalizacja', 'Lokalizacja'],
   ['miejscowoscTyp', 'Miasto czy wieś'],
   ['platnosci', 'Płatności, dopasowanie i dodatki'],
+  ['doborOpis', 'Dobór automatyczny (klient zaznaczył „doradźcie”)'],
 ];
 
 export function buildLeadPrompt(payload) {
@@ -87,7 +89,7 @@ export async function summarizeLead(payload, client) {
     const message = await client.messages.create({
       model: CLAUDE_MODEL,
       max_tokens: 700,
-      system: SYSTEM,
+      system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: bazaText(), cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: buildLeadPrompt(payload) }],
     });
     return responseText(message) || fallbackLeadSummary(payload);

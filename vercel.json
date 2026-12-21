@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/konfigurator.js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     {
       "source": "/automaty-smart",

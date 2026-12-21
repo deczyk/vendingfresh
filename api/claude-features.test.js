@@ -108,3 +108,45 @@ describe('okleina generator', () => {
     expect(isAllowedOrigin(undefined)).toBe(false);
   });
 });
+
+describe('dobór automatu (doradźcie)', async () => {
+  const { needsDobor, doborRegulami, parseDobor, doborAutomatu, bazaText } = await import('./_lib/dobor-automatu.js');
+  const { applyDobor, buildKonfiguratorFields } = await import('./konfigurator.js');
+
+  it('runs only when the client left the choice to us', () => {
+    expect(needsDobor({ linia: 'doradzcie' })).toBe(true);
+    expect(needsDobor({ linia: 'smart', modelAutomatu: 'doradzcie' })).toBe(true);
+    expect(needsDobor({ linia: 'smart', modelAutomatu: 'wv_8' })).toBe(false);
+    expect(needsDobor({ linia: 'doradzcie', jezyk: 'en' })).toBe(false);
+  });
+
+  it('rules: outdoor by the road -> Sielaff Outdoor, eggs indoors -> WV Hybrid, bread in OLE -> OLE BIO', () => {
+    expect(doborRegulami({ linia: 'doradzcie', lokalizacja: 'zewnatrz', produkty: ['jajka'] }).model).toBe('outdoor');
+    expect(doborRegulami({ linia: 'doradzcie', lokalizacja: 'wiata', produkty: ['jajka'] }).model).toBe('wv_hybrid');
+    expect(doborRegulami({ linia: 'ole', produkty: ['chleb'] }).model).toBe('ole_bio');
+  });
+
+  it('accepts only models from the allowed list and the chosen line', () => {
+    expect(parseDobor('{"linia":"ole","model":"ole_50_lift","powod":"winda"}', '')?.nazwa).toBe('OLE 50 LIFT');
+    expect(parseDobor('{"linia":"smart","model":"ultra12","powod":"x"}', '')).toBeNull();
+    expect(parseDobor('{"linia":"ole","model":"ole_27","powod":"x"}', 'smart')).toBeNull();
+  });
+
+  it('uses the AI answer with the knowledge base, falls back to rules on a bad answer', async () => {
+    let req;
+    const client = { messages: { create: async (body) => { req = body; return { content: [{ type: 'text', text: '{"linia":"premium","model":"outdoor","powod":"IP24"}' }] }; } } };
+    const d = await doborAutomatu({ linia: 'doradzcie' }, client, 'Produkty: jajka');
+    expect(d).toMatchObject({ linia: 'premium', model: 'outdoor', zrodlo: 'ai' });
+    expect(JSON.stringify(req.system)).toContain('WestVend WV Hybrid');
+    const bad = { messages: { create: async () => ({ content: [{ type: 'text', text: 'nie wiem' }] }) } };
+    expect((await doborAutomatu({ linia: 'doradzcie', produkty: ['jajka'] }, bad, '')).zrodlo).toBe('reguly');
+    expect(bazaText()).toContain('ZASADY DOBORU');
+  });
+
+  it('a picked model goes to the offer fields (model, name, reason)', () => {
+    const p = applyDobor({ linia: 'doradzcie', produkty: ['jajka'] }, { linia: 'ole', model: 'ole_50_lift', nazwa: 'OLE 50 LIFT', powod: 'Winda.', zrodlo: 'ai' });
+    const f = buildKonfiguratorFields(p);
+    expect(f).toMatchObject({ vf_linia: 'ole', vf_model: 'ole_50_lift', vf_model_nazwa: 'OLE 50 LIFT' });
+    expect(f.konfiguracja).toContain('Dobór: automat dobrany do odpowiedzi klienta — Winda.');
+  });
+});

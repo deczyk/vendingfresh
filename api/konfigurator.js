@@ -1,5 +1,6 @@
 import { getClaudeClient } from './_lib/claude.js';
-import { summarizeLead } from './_lib/lead-summary.js';
+import { buildLeadPrompt, summarizeLead } from './_lib/lead-summary.js';
+import { doborAutomatu, MODELE_DOBORU } from './_lib/dobor-automatu.js';
 
 const LEADS_ENDPOINT = 'https://www.sklepzastodola.pl/api/leads';
 const MAX_PAYLOAD_SIZE = 20000;
@@ -73,6 +74,7 @@ export function buildKonfiguratorFields(payload) {
   const konfiguracja = [
     linia ? `Linia: ${LINIA_LABELS[linia] || linia}` : '',
     model ? `Model: ${MODEL_LABELS[model] || model.replace(/^ole_/, 'OLE ').replace(/_/g, ' ').toUpperCase()}` : '',
+    payload.doborAutomatu ? `Dobór: automat dobrany do odpowiedzi klienta${payload.doborAutomatu.powod ? ` — ${payload.doborAutomatu.powod}` : ''}` : '',
     Array.isArray(payload.oleOpcje) && payload.oleOpcje.length ? `Płatności OLE: ${payload.oleOpcje.join(', ')}` : '',
     opcje.length ? `Opcje: ${opcje.join(', ')}` : '',
     payload.liczbaAutomatow && payload.liczbaAutomatow !== '1' ? `Liczba automatów: ${payload.liczbaAutomatow}` : '',
@@ -84,7 +86,7 @@ export function buildKonfiguratorFields(payload) {
     vf_konfigurator: true,
     vf_linia: linia,
     vf_model: model,
-    vf_model_nazwa: MODEL_LABELS[model] || '',
+    vf_model_nazwa: MODEL_LABELS[model] || (MODELE_DOBORU[linia] && MODELE_DOBORU[linia][model]) || '',
     vf_opcje: opcje.slice(0, 15),
     // Id opcji i lokalizacja - serwer SZS liczy z nich cene automatu w ofercie (WestVend, Sielaff Combi-M).
     vf_opcje_id: Array.isArray(payload.platnosci) ? payload.platnosci.filter((v) => typeof v === 'string').slice(0, 15) : [],
@@ -112,6 +114,7 @@ export function buildLeadsRequestBody(payload, aiSummary = null, typ = 'kontakt'
     ...(payload.linia ? [`Linia automatów: ${{ smart: 'Smart (Westvend)', premium: 'Premium (Sielaff)', ole: 'OLE (OLE Vending)', doradzcie: 'do doradzenia' }[payload.linia] || payload.linia}`] : []),
     `Produkty: ${produkty || '—'}`,
     ...(payload.modelAutomatu ? [`Model automatu: ${payload.modelAutomatu}`] : []),
+    ...(payload.doborAutomatu ? [`Dobór automatyczny (${payload.doborAutomatu.zrodlo === 'ai' ? 'AI z bazą kart producentów' : 'reguły'}): klient zaznaczył „doradźcie” — dobrano ${payload.doborAutomatu.nazwa}. ${payload.doborAutomatu.powod}`.trim()] : []),
     ...(Array.isArray(payload.oleOpcje) && payload.oleOpcje.length ? [`Opcje OLE: ${payload.oleOpcje.join(', ')}`] : []),
     ...(payload.kolorObudowy ? [`Kolor obudowy: ${payload.kolorObudowy}`] : []),
     ...(Array.isArray(payload.opcjeLinii) && payload.opcjeLinii.length ? [`Opcje linii: ${payload.opcjeLinii.join('; ')}`] : []),
@@ -148,6 +151,18 @@ export function buildLeadsRequestBody(payload, aiSummary = null, typ = 'kontakt'
   };
 }
 
+/** Wynik doboru -> payload z linią i modelem (oryginał bez zmian). */
+export function applyDobor(payload, dobor) {
+  if (!dobor) return payload;
+  return {
+    ...payload,
+    linia: dobor.linia,
+    modelAutomatu: dobor.model,
+    doborAutomatu: dobor,
+    doborOpis: `${dobor.nazwa} — ${dobor.powod}`,
+  };
+}
+
 async function sendToLeadsApi(payload, aiSummary, typ) {
   const response = await fetch(LEADS_ENDPOINT, {
     method: 'POST',
@@ -174,9 +189,14 @@ export default async function handler(req, res) {
 
   try {
     // Best effort: a missing key or a failed AI call just sends the lead without a summary.
-    const aiSummary =
-      req.body.typ === 'konfigurator' ? await summarizeLead(req.body.payload, getClaudeClient()) : null;
-    await sendToLeadsApi(req.body.payload, aiSummary, req.body.typ);
+    // „Doradźcie” w konfiguratorze: automat dobierany z bazy kart producentów (AI albo reguły),
+    // żeby klient od razu dostał ofertę z konkretnym modelem i ceną.
+    const konf = req.body.typ === 'konfigurator';
+    const client = konf ? getClaudeClient() : null;
+    const dobor = konf ? await doborAutomatu(req.body.payload, client, buildLeadPrompt(req.body.payload)) : null;
+    const payload = applyDobor(req.body.payload, dobor);
+    const aiSummary = konf ? await summarizeLead(payload, client) : null;
+    await sendToLeadsApi(payload, aiSummary, req.body.typ);
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error('konfigurator handler error', err);
